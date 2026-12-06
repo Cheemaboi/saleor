@@ -443,8 +443,6 @@ def validate_voucher(
 ) -> None:
     voucher.validate_min_spent(total_price, channel)
     voucher.validate_min_checkout_items_quantity(quantity)
-    if voucher.apply_once_per_customer:
-        voucher.validate_once_per_customer(customer_email)
     if voucher.only_for_staff:
         voucher.validate_only_for_staff(customer)
 
